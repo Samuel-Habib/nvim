@@ -122,8 +122,12 @@ do
     pattern = "markdown",
     callback = function(args)
       vim.keymap.set("n", "gd", function()
-        if not zk_follow_under_cursor() then vim.notify("No [[link]] under cursor", vim.log.levels.WARN) end
-      end, { buffer = args.buf, replace_keycodes = true, desc = "ZK: follow [[link]]" })
+        if vim.bo.filetype == "markdown" then
+          if not zk_follow_under_cursor() then vim.notify("No [[link]] under cursor", vim.log.levels.WARN) end
+        else
+          vim.lsp.buf.definition()
+        end
+      end, { buffer = args.buf, replace_keycodes = true, desc = "ZK: follow [[link]] or Fallback" })
 
       vim.keymap.set("n", "<CR>", function()
         if not zk_follow_under_cursor() then
