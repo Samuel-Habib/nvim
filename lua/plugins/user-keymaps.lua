@@ -125,6 +125,14 @@ return {
         desc = "OpenOCD Server",
       },
 
+      ["<leader>mi"] = {
+        function()
+          -- Safely requires the file from lua/utils/cmake_init.lua
+          require("utils.cmake_init").setup_project()
+        end,
+        desc = "CMake: Initialize Project Structure",
+      },
+
       -- HAL/CMSIS docs (Universal Cross-Platform Path Mapping)
       ["<leader>hd"] = {
         function()
