@@ -65,21 +65,19 @@ return {
       clangd = {
         cmd = {
           "clangd",
+          "-j=2",
+          "--malloc-trim",
+          "--pch-storage=disk",
           "--background-index",
+          "--background-index-priority=low",
           "--clang-tidy",
           "--header-insertion=iwyu",
           "--completion-style=detailed",
-          "--compile-commands-dir=build",
-          (function()
-            if vim.fn.executable "arm-none-eabi-gcc" == 1 then
-              return "--query-driver=" .. vim.fn.exepath "arm-none-eabi-gcc"
-            else
-              return "--query-driver=/opt/homebrew/bin/arm-none-eabi-gcc"
-            end
-          end)(),
+          "--query-driver=/usr/bin/arm-none-eabi-gcc,/usr/bin/gcc*,/usr/bin/clang*,/root/.platformio/packages/toolchain-xtensa-esp32/bin/*,/root/.platformio/packages/toolchain-xtensa-esp-elf/bin/*",
+          "--limit-results=100",
         },
         capabilities = {
-          offsetEncoding = "utf-8",
+          positionEncodings = { "utf-16", "utf-8" },
         },
         root_dir = function(fname)
           return require("lspconfig.util").root_pattern("compile_commands.json", "compile_flags.txt", ".git")(fname)
